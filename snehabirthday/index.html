@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNEHA'S BIRTHDAY 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg,#000,#1a1a2e);
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden; /* Prevents scrollbars from scattered images */
+        height: 100vh;
+        width: 100vw;
+    }
+    .hidden { display: none !important; }
+
+    /* Entry Screen */
+    .overlay {
+        height: 100vh; display: flex; flex-direction: column;
+        justify-content: center; align-items: center;
+        background: radial-gradient(circle, #ff0066, #000);
+        text-align:center;
+        position: relative;
+        z-index: 100;
+    }
+
+    .grand-btn {
+        padding: 20px 50px; font-size: 2rem;
+        font-family: 'Bangers', cursive; cursor: pointer;
+        background: linear-gradient(45deg,#ffcc00,#ff0066);
+        border: none; border-radius: 50px;
+        animation: glow 1s infinite alternate;
+        z-index: 101;
+    }
+    @keyframes glow { from { box-shadow:0 0 10px #ff0066; } to { box-shadow:0 0 30px #ffcc00; } }
+
+    /* Main Content */
+    .hero { text-align:center; padding:20px; position: relative; z-index: 10; pointer-events: none; }
+    .hero h1 { font-size: 3rem; text-shadow: 2px 2px 10px #ff0066; }
+
+    /* SCATTERED GALLERY SETTINGS */
+    .gallery {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none; /* Let clicks pass through to buttons */
+    }
+
+    .photo-card {
+        position: absolute; /* Needed for scattering */
+        width: 150px; 
+        height: 200px;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 3px solid white;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        transition: transform 0.3s, z-index 0.3s;
+        pointer-events: auto; /* Re-enable hover for images */
+        opacity: 0; /* Starts hidden for animation */
+    }
+
+    .photo-card img {
+        width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .photo-card:hover { 
+        transform: scale(1.5) rotate(0deg) !important; 
+        z-index: 50; 
+        box-shadow: 0 0 30px #ff0066;
+    }
+
+    /* Trap Area */
+    .footer-masti { 
+        position: fixed; 
+        bottom: 50px; 
+        width: 100%; 
+        text-align: center; 
+        z-index: 60; 
+    }
+
+    #thank-you-btn {
+        position: absolute; padding: 15px 30px; font-size: 1.5rem;
+        border-radius: 40px; border:none;
+        background: linear-gradient(45deg,#00ffcc,#0066ff);
+        color:white; cursor:pointer;
+        transition: all 0.1s ease;
+    }
+
+    .final-screen {
+        height: 100vh; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; text-align: center;
+        background: linear-gradient(135deg,gold,orange);
+        color: black;
+    }
+
+    .bounce { animation: bounce 2s infinite; }
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 
+        40% {transform: translateY(-30px);} 
+        60% {transform: translateY(-15px);} 
+    }
+
+    .gif { width: 80px; position: absolute; z-index: 5; opacity: 0.7; }
+</style>
+</head>
+<body>
+
+<audio id="bdaySong" loop preload="auto">
+    <source src="music/song.mp3" type="audio/mpeg">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<div id="step1" class="overlay">
+   <img src="https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif" style="width:150px">
+    <h1 class="bounce">HEY BESTIE 😈🎉</h1>
+    <button onclick="startCelebration()" class="grand-btn">HAPPY BIRTHDAY 🎈🎀🎁🎊🎉🧨🎇🎇 CLICK👆👆👆</button>
+</div>
+
+<div id="main-content" class="hidden">
+    <header class="hero">
+        <h1>HAPPY BIRTHDAY SNEHA 🎂🔥</h1>
+        <p>Scroll? No. Catch the button? Good luck. 😂</p>
+    </header>
+
+    <div class="gallery" id="scatter-gallery">
+        <div class="photo-card"><img src="images/img1.jpeg"></div>
+        <div class="photo-card"><img src="images/img2.jpeg"></div>
+        <div class="photo-card"><img src="images/img3.jpeg"></div>
+        <div class="photo-card"><img src="images/img4.jpeg"></div>
+        <div class="photo-card"><img src="images/img5.jpeg"></div>
+        <div class="photo-card"><img src="images/img6.jpeg"></div>
+        <div class="photo-card"><img src="images/img7.jpeg"></div>
+        <div class="photo-card"><img src="images/img8.jpeg"></div>
+        <div class="photo-card"><img src="images/img9.jpeg"></div>
+        <div class="photo-card"><img src="images/img10.jpeg"></div>
+    </div>
+
+    <div class="footer-masti">
+        <button id="thank-you-btn" onmouseover="moveBtn()" ontouchstart="moveBtn()" onclick="startTrap()">Thank You ❤️</button>
+    </div>
+</div>
+
+<script>
+let count = 0;
+
+function startCelebration() {
+    // Attempt Fullscreen
+    if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+    }
+
+    const song = document.getElementById('bdaySong');
+    song.play().catch(()=>{});
+
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('main-content').classList.remove('hidden');
+
+    // Scatter the images once the content is shown
+    scatterImages();
+}
+
+function scatterImages() {
+    const cards = document.querySelectorAll('.photo-card');
+    cards.forEach((card, index) => {
+        // Random Position (avoiding edges slightly)
+        const randomX = Math.random() * (window.innerWidth - 180);
+        const randomY = Math.random() * (window.innerHeight - 250);
+        // Random Rotation (-30 to 30 degrees)
+        const randomRotate = (Math.random() * 60) - 30;
+
+        card.style.left = randomX + 'px';
+        card.style.top = randomY + 'px';
+        card.style.transform = `rotate(${randomRotate}deg)`;
+        card.style.opacity = '1';
+        // Staggered appearance
+        card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.3s`;
+    });
+}
+
+function moveBtn(){
+    const btn = document.getElementById('thank-you-btn');
+    // More aggressive movement area
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+}
+
+function startTrap(){
+    count++;
+    if(count >= 1){ askParty(); }
+}
+
+function askParty(){
+    const msgs = [
+        "Wait... Thank you? Bas itna hi?",
+        "Party kab de rahi ho? 😏",
+        "Pizza treat fix karo 🍕",
+        "Cake bhi chahiye 🎂",
+        "Itni kanjoosi kyun? 😂",
+        "FINAL WARNING: Promise karo party ka warna exit nahi milega! 😈"
+    ];
+    let i=0;
+    function loop(){
+        if(i < msgs.length){ 
+            alert(msgs[i]); 
+            i++; 
+            loop(); 
+        } else {
+            document.body.innerHTML=`
+            <div class='final-screen'>
+                <h1>PARTY CONFIRMED 🎉🔥</h1>
+                <p>Ab screenshot bhejo Anukalp ko! 😎</p>
+                <button onclick='location.reload()' style="padding:10px 20px; border-radius:20px; border:none; cursor:pointer;">Replay Masti</button>
+            </div>`;
+        }
+    }
+    loop();
+}
+
+// Block escape attempts
+window.onbeforeunload = function(){ return "Party diye bina jaa nahi sakti 😈"; }
+</script>
+
+</body>
+</html>

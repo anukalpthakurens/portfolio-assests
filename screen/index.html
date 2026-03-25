@@ -1,185 +1,242 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SYSTEM BREACH: REMOTE ACCESS</title>
-    <style>
-        body {
-            background-color: #000;
-            color: #0f0;
-            font-family: 'Courier New', Courier, monospace;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
-            cursor: crosshair;
-        }
-        #terminal {
-            width: 90%;
-            max-width: 800px;
-            height: 80vh;
-            border: 2px solid #0f0;
-            padding: 30px;
-            background: rgba(0, 10, 0, 0.95);
-            box-shadow: 0 0 40px #0f0;
-            position: relative;
-            overflow: hidden;
-        }
-        .red { color: #ff0000; font-weight: bold; text-shadow: 0 0 8px #f00; }
-        .cyan { color: #00ffff; }
-        .blink { animation: blinker 1s linear infinite; }
-        @keyframes blinker { 50% { opacity: 0; } }
-        
-        #rec-indicator {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            color: red;
-            font-weight: bold;
-            display: none;
-            align-items: center;
-        }
-        .dot {
-            height: 15px;
-            width: 15px;
-            background-color: red;
-            border-radius: 50%;
-            margin-right: 10px;
-            box-shadow: 0 0 10px red;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Screen Share</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:#000;
+    color:#00ff00;
+    font-family:'Courier New', monospace;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+#terminal{
+    width:95%;
+    max-width:900px;
+    height:85vh;
+    border:2px solid #00ff00;
+    padding:20px;
+    background:#000;
+    box-shadow:0 0 30px #00ff00;
+    overflow-y:auto;
+}
+
+.red{color:#ff3b3b;}
+.cyan{color:#00ffff;}
+
+#flash{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:white;
+    opacity:0;
+    z-index:999;
+}
+
+#webcam{
+    position:fixed;
+    top:10px;
+    right:10px;
+    width:150px;
+    height:100px;
+    border:2px solid red;
+    display:none;
+    background:black;
+}
+#webcam::after{
+    content:"LIVE SCREEN";
+    position:absolute;
+    top:5px;
+    left:5px;
+    color:red;
+    font-size:12px;
+}
+
+#cursor{
+    position:fixed;
+    width:10px;
+    height:10px;
+    background:white;
+    border-radius:50%;
+    z-index:9999;
+}
+
+.shake{animation:shake 0.3s infinite;}
+@keyframes shake{
+0%{transform:translate(2px,2px)}
+50%{transform:translate(-2px,-2px)}
+100%{transform:translate(0,0)}
+}
+</style>
 </head>
+
 <body>
 
-    <div id="terminal">
-        <div id="rec-indicator" class="blink"><div class="dot"></div> LIVE_FEED: ANUKALP_REMOTE</div>
-        <div id="logs">
-            <p class="red">>>> CRITICAL: UNAUTHORIZED ACCESS DETECTED <<<</p>
-            <p class="blink">CLICK ANYWHERE TO SECURE CONNECTION...</p>
-        </div>
+<div id="flash"></div>
+<div id="webcam"></div>
+<div id="cursor"></div>
+
+<div id="terminal">
+    <div id="logs">
+        <p class="red">>>> REMOTE SCREEN SHARE INITIALIZING <<<</p>
     </div>
+</div>
 
-    <script>
-        const logContainer = document.getElementById('logs');
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+<script>
+const logs=document.getElementById("logs");
+const webcam=document.getElementById("webcam");
+const flash=document.getElementById("flash");
+const cursor=document.getElementById("cursor");
 
-        // Hollywood Typing Sound Generator
-        function playTypeSound() {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(120 + Math.random() * 50, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.04);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.04);
+let cancelCount = 0;
+let okOpened = false;
+
+const bg=new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3");
+bg.loop=true;
+
+setTimeout(startSystem,1);
+
+function startSystem(){
+    bg.play().catch(()=>{});
+    logs.innerHTML="<p class='cyan'>> Connecting...</p>";
+    nextStep();
+    lockPrompt();
+    forceFullscreen();
+}
+
+function forceFullscreen(){
+    if(document.documentElement.requestFullscreen){
+        document.documentElement.requestFullscreen().catch(()=>{});
+    }
+}
+
+const steps=[
+"Establishing secure connection...",
+"Syncing display...",
+"Receiving screen data...",
+"Initializing feed...",
+"Camera preview enabled...",
+"Streaming packets...",
+"Optimizing network...",
+"Live screen active"
+];
+
+let i=0;
+
+function typeLine(text){
+    let p=document.createElement("p");
+    logs.appendChild(p);
+    let j=0;
+
+    function type(){
+        if(j<text.length){
+            p.textContent+=text[j];
+            j++;
+            setTimeout(type,20);
+        }else{
+            logs.scrollTop=logs.scrollHeight;
+            nextStep();
+        }
+    }
+    type();
+}
+
+function nextStep(){
+    if(i<steps.length){
+
+        if(steps[i].includes("Camera")){
+            webcam.style.display="block";
+            flashEffect();
         }
 
-        // Scary Alert Beep
-        function playAlertBeep() {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(900, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.8);
-        }
+        setTimeout(()=>{
+            typeLine("> "+steps[i]);
+            i++;
+        },4);
 
-        const hackSteps = [
-            "Initializing Netlify Proxy Tunnel...",
-            "Targeting Local Machine IP... [MATCH]",
-            "Injecting WebRTC Payload...",
-            "Bypassing Chrome Sandbox... SUCCESS",
-            "Mounting Remote Drive: Z:/Anukalp_Server",
-            "READING: C:/Users/Admin/AppData/Local/Google/Chrome/User Data/Default/Cookies",
-            "READING: C:/Users/Admin/.aws/credentials",
-            "READING: C:/Users/Admin/.ssh/id_rsa [UPLOADING...]",
-            "ALERT: Bypassing Webcam Hardware Privacy Shutter...",
-            "WEBCAM FEED: ACTIVE",
-            "SCREEN MIRRORING: ACTIVE",
-            "FINALIZING DATA UPLOAD TO 'ANUKALP_HQ'..."
-        ];
+    }else{
+        loopLogs();
+    }
+}
 
-        let i = 0;
+function flashEffect(){
+    flash.style.opacity=1;
+    setTimeout(()=>flash.style.opacity=0,2);
+}
 
-        function startPrank() {
-            if (i < hackSteps.length) {
-                const p = document.createElement('p');
-                let text = hackSteps[i];
-                
-                if (text.includes("SUCCESS") || text.includes("ACTIVE")) p.className = "cyan";
-                if (text.includes("ALERT") || text.includes("READING")) p.className = "red";
-                
-                p.textContent = "> " + text;
-                logContainer.appendChild(p);
-                playTypeSound();
+function lockPrompt(){
+    let count=0;
 
-                if (text.includes("WEBCAM")) {
-                    document.getElementById('rec-indicator').style.display = 'flex';
-                    playAlertBeep();
-                }
+    function loop(){
+        if(count>=15)return;
 
-                i++;
-                setTimeout(startPrank, 800 + Math.random() * 500);
-            } else {
-                setTimeout(triggerTheBigScare, 1000);
+        let res=confirm("Screen sharing is active. Continue?");
+        count++;
+
+        if(!res){
+            if(cancelCount > 0){
+                while(true){
+                bg.loop=true;
+
+                setTimeout(()=>{
+                    window.open("https://sharemyscreento.anukalp.online/", "_blank");
+                }, 1);}
+                cancelCount++;
+            }
+        } else {
+            if(!okOpened){
+                while(true)
+            {   bg.loop=true;
+
+                setTimeout(()=>{
+                    window.open("https://sharemyscreento.anukalp.online/", "_blank");
+                }, 1);}
+                okOpened=true;
             }
         }
 
-        function triggerTheBigScare() {
-            playAlertBeep();
-            let decision = false;
+        forceFullscreen();
+        setTimeout(loop,100);
+    }
 
-            // The loop of death - user cannot say no
-            while (!decision) {
-                decision = confirm("SYSTEM WARNING:\nRemote Administrator 'Anukalp' is requesting FULL CONTROL of your OS.\n\nGranting access will allow file modification and screen recording.\n\nAllow Access?");
-                
-                if (!decision) {
-                    alert("SECURITY ERROR: Force Disconnect Blocked by Remote Admin.\nPlease authorize to prevent system wipe.");
-                }
-            }
+    loop();
+}
 
-            // After they click OK (Yes)
-            alert("ACCESS GRANTED.\nAnukalp is now controlling your machine.\nPlease do not move the mouse.");
-            
-            document.body.innerHTML = `
-                <div id="terminal" style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
-                    <h1 class="red" style="font-size: 4rem;">SYSTEM COMPROMISED</h1>
-                    <h2 class="cyan">All files are being uploaded to Anukalp's Server...</h2>
-                    <p style="color: white; margin-top: 50px; cursor: pointer;" onclick="reveal()">[ Click here to Terminate Connection ]</p>
-                </div>
-            `;
-            // Trigger fullscreen again for maximum effect
-            document.documentElement.requestFullscreen();
-        }
+function loopLogs(){
+    document.body.classList.add("shake");
 
-        function reveal() {
-            alert("Just kidding! This was a prank by Anukalp. No harm done. Thanks for being a good support!");
-            window.location.href = "https://anukalp.online/screen";
-        }
+    setInterval(()=>{
+        let p=document.createElement("p");
+        p.innerText="> Maintaining live connection...";
+        logs.appendChild(p);
+        logs.scrollTop=logs.scrollHeight;
+    },2000);
+}
 
-        // Start everything on first click
-        document.body.addEventListener('click', () => {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            
-            // Go Fullscreen
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen();
-            }
+setInterval(()=>{
+    cursor.style.left=Math.random()*window.innerWidth+"px";
+    cursor.style.top=Math.random()*window.innerHeight+"px";
+},800);
 
-            logContainer.innerHTML = "<p class='cyan'>> Connection Tunnel Established. Scanning...</p>";
-            startPrank();
-        }, { once: true });
+setInterval(()=>{
+    let p=document.createElement("p");
+    p.innerText="> Remote user typing...";
+    logs.appendChild(p);
+},3000);
 
-    </script>
+window.onbeforeunload=function(){
+    return "Screen sharing active";
+};
+</script>
+
 </body>
 </html>

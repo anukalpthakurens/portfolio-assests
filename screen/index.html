@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM BREACH: REMOTE ACCESS</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+        #terminal {
+            width: 90%;
+            max-width: 800px;
+            height: 80vh;
+            border: 2px solid #0f0;
+            padding: 30px;
+            background: rgba(0, 10, 0, 0.95);
+            box-shadow: 0 0 40px #0f0;
+            position: relative;
+            overflow: hidden;
+        }
+        .red { color: #ff0000; font-weight: bold; text-shadow: 0 0 8px #f00; }
+        .cyan { color: #00ffff; }
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        
+        #rec-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: red;
+            font-weight: bold;
+            display: none;
+            align-items: center;
+        }
+        .dot {
+            height: 15px;
+            width: 15px;
+            background-color: red;
+            border-radius: 50%;
+            margin-right: 10px;
+            box-shadow: 0 0 10px red;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div id="rec-indicator" class="blink"><div class="dot"></div> LIVE_FEED: ANUKALP_REMOTE</div>
+        <div id="logs">
+            <p class="red">>>> CRITICAL: UNAUTHORIZED ACCESS DETECTED <<<</p>
+            <p class="blink">CLICK ANYWHERE TO SECURE CONNECTION...</p>
+        </div>
+    </div>
+
+    <script>
+        const logContainer = document.getElementById('logs');
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // Hollywood Typing Sound Generator
+        function playTypeSound() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(120 + Math.random() * 50, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.04);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.04);
+        }
+
+        // Scary Alert Beep
+        function playAlertBeep() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(900, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.8);
+        }
+
+        const hackSteps = [
+            "Initializing Netlify Proxy Tunnel...",
+            "Targeting Local Machine IP... [MATCH]",
+            "Injecting WebRTC Payload...",
+            "Bypassing Chrome Sandbox... SUCCESS",
+            "Mounting Remote Drive: Z:/Anukalp_Server",
+            "READING: C:/Users/Admin/AppData/Local/Google/Chrome/User Data/Default/Cookies",
+            "READING: C:/Users/Admin/.aws/credentials",
+            "READING: C:/Users/Admin/.ssh/id_rsa [UPLOADING...]",
+            "ALERT: Bypassing Webcam Hardware Privacy Shutter...",
+            "WEBCAM FEED: ACTIVE",
+            "SCREEN MIRRORING: ACTIVE",
+            "FINALIZING DATA UPLOAD TO 'ANUKALP_HQ'..."
+        ];
+
+        let i = 0;
+
+        function startPrank() {
+            if (i < hackSteps.length) {
+                const p = document.createElement('p');
+                let text = hackSteps[i];
+                
+                if (text.includes("SUCCESS") || text.includes("ACTIVE")) p.className = "cyan";
+                if (text.includes("ALERT") || text.includes("READING")) p.className = "red";
+                
+                p.textContent = "> " + text;
+                logContainer.appendChild(p);
+                playTypeSound();
+
+                if (text.includes("WEBCAM")) {
+                    document.getElementById('rec-indicator').style.display = 'flex';
+                    playAlertBeep();
+                }
+
+                i++;
+                setTimeout(startPrank, 800 + Math.random() * 500);
+            } else {
+                setTimeout(triggerTheBigScare, 1000);
+            }
+        }
+
+        function triggerTheBigScare() {
+            playAlertBeep();
+            let decision = false;
+
+            // The loop of death - user cannot say no
+            while (!decision) {
+                decision = confirm("SYSTEM WARNING:\nRemote Administrator 'Anukalp' is requesting FULL CONTROL of your OS.\n\nGranting access will allow file modification and screen recording.\n\nAllow Access?");
+                
+                if (!decision) {
+                    alert("SECURITY ERROR: Force Disconnect Blocked by Remote Admin.\nPlease authorize to prevent system wipe.");
+                }
+            }
+
+            // After they click OK (Yes)
+            alert("ACCESS GRANTED.\nAnukalp is now controlling your machine.\nPlease do not move the mouse.");
+            
+            document.body.innerHTML = `
+                <div id="terminal" style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                    <h1 class="red" style="font-size: 4rem;">SYSTEM COMPROMISED</h1>
+                    <h2 class="cyan">All files are being uploaded to Anukalp's Server...</h2>
+                    <p style="color: white; margin-top: 50px; cursor: pointer;" onclick="reveal()">[ Click here to Terminate Connection ]</p>
+                </div>
+            `;
+            // Trigger fullscreen again for maximum effect
+            document.documentElement.requestFullscreen();
+        }
+
+        function reveal() {
+            alert("Just kidding! This was a prank by Anukalp. No harm done. Thanks for being a good support!");
+            window.location.href = "https://anukalp.online/screen";
+        }
+
+        // Start everything on first click
+        document.body.addEventListener('click', () => {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            // Go Fullscreen
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+
+            logContainer.innerHTML = "<p class='cyan'>> Connection Tunnel Established. Scanning...</p>";
+            startPrank();
+        }, { once: true });
+
+    </script>
+</body>
+</html>

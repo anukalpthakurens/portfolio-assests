@@ -3,240 +3,501 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Screen Share</title>
-
+<title>HRSum Remote Management Console - Live Connection</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-
-body{
-    background:#000;
-    color:#00ff00;
-    font-family:'Courier New', monospace;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    overflow:hidden;
+:root {
+  --neon-cyan: #00f0ff;
+  --neon-green: #39ff14;
+  --neon-red: #ff3b30;
+  --bg-dark: #060813;
+  --panel-bg: rgba(10, 15, 30, 0.75);
+  --border-color: rgba(0, 240, 255, 0.15);
 }
-
-#terminal{
-    width:95%;
-    max-width:900px;
-    height:85vh;
-    border:2px solid #00ff00;
-    padding:20px;
-    background:#000;
-    box-shadow:0 0 30px #00ff00;
-    overflow-y:auto;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
-.red{color:#ff3b3b;}
-.cyan{color:#00ffff;}
-
-#flash{
-    position:fixed;
-    top:0;left:0;
-    width:100%;height:100%;
-    background:white;
-    opacity:0;
-    z-index:999;
+body {
+  background-color: var(--bg-dark);
+  color: #c9d1d9;
+  font-family: 'Outfit', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
 }
-
-#webcam{
-    position:fixed;
-    top:10px;
-    right:10px;
-    width:150px;
-    height:100px;
-    border:2px solid red;
-    display:none;
-    background:black;
+/* Retro Matrix/Grid Background */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(18, 24, 45, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 24, 45, 0.5) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center;
+  z-index: 0;
+  pointer-events: none;
 }
-#webcam::after{
-    content:"LIVE SCREEN";
-    position:absolute;
-    top:5px;
-    left:5px;
-    color:red;
-    font-size:12px;
+/* CRT Scanline Effect */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 9999;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
 }
-
-#cursor{
-    position:fixed;
-    width:10px;
-    height:10px;
-    background:white;
-    border-radius:50%;
-    z-index:9999;
+.glow-ambient {
+  position: absolute;
+  width: 40vw;
+  height: 40vh;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 1;
+  pointer-events: none;
 }
-
-.shake{animation:shake 0.3s infinite;}
-@keyframes shake{
-0%{transform:translate(2px,2px)}
-50%{transform:translate(-2px,-2px)}
-100%{transform:translate(0,0)}
+.glow-red {
+  top: 10%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(255, 59, 48, 0.06) 0%, transparent 70%);
+}
+.glow-cyan {
+  bottom: 10%;
+  left: 10%;
+}
+#terminal {
+  width: 95%;
+  max-width: 1000px;
+  height: 85vh;
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 240, 255, 0.1);
+  backdrop-filter: blur(20px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+/* Terminal Header Bar */
+.terminal-header {
+  height: 48px;
+  background: rgba(6, 8, 19, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.terminal-dots {
+  display: flex;
+  gap: 8px;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dot.red { background-color: var(--neon-red); }
+.dot.yellow { background-color: #ffcc00; }
+.dot.green { background-color: var(--neon-green); }
+.terminal-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: #768390;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.terminal-badge {
+  background: rgba(255, 59, 48, 0.15);
+  color: var(--neon-red);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 59, 48, 0.25);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+/* Logs and Display Area */
+#logs {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.line {
+  display: flex;
+  gap: 12px;
+}
+.prompt {
+  color: var(--neon-cyan);
+  user-select: none;
+}
+.content {
+  word-break: break-all;
+}
+.cyan { color: var(--neon-cyan); }
+.green { color: var(--neon-green); }
+.red { color: var(--neon-red); }
+.dim { color: #536471; }
+/* Camera Overlay Panel */
+#webcam {
+  position: absolute;
+  top: 68px;
+  right: 24px;
+  width: 220px;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 59, 48, 0.4);
+  background: #000;
+  display: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+}
+/* Static scan overlay inside webcam */
+#webcam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 100%),
+              linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0,0,0,0.4) 50%);
+  background-size: 100% 100%, 100% 3px;
+  z-index: 5;
+}
+#webcam-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  filter: grayscale(1) contrast(1.2) sepia(0.2) hue-rotate(90deg); /* Hacker green camera output */
+}
+.webcam-header {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+.webcam-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--neon-red);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.webcam-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--neon-red);
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* Fake Radar HUD */
+.radar-overlay {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 100px;
+  height: 100px;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 15;
+}
+.radar-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(0, 240, 255, 0.15), transparent 60%);
+  animation: sweep 4s linear infinite;
+}
+@keyframes sweep {
+  to { transform: rotate(360deg); }
+}
+/* Interactive Cursor */
+#cursor {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  z-index: 9999;
+  box-shadow: 0 0 10px white, 0 0 20px var(--neon-cyan);
+  pointer-events: none;
+  transition: top 0.4s ease, left 0.4s ease;
+}
+#flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  z-index: 10000;
+  pointer-events: none;
+  transition: opacity 0.05s ease;
+}
+.shake {
+  animation: shake 0.25s infinite;
+}
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(0px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(2px, 1px) rotate(-1deg); }
+  85% { transform: translate(-1px, -1px) rotate(1deg); }
+  100% { transform: translate(2px, -2px) rotate(0deg); }
 }
 </style>
 </head>
-
 <body>
-
 <div id="flash"></div>
-<div id="webcam"></div>
 <div id="cursor"></div>
-
+<div class="glow-ambient glow-cyan"></div>
+<div class="glow-ambient glow-red"></div>
 <div id="terminal">
-    <div id="logs">
-        <p class="red">>>> REMOTE SCREEN SHARE INITIALIZING <<<</p>
+  <div class="terminal-header">
+    <div class="terminal-dots">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
     </div>
+    <div class="terminal-title">
+      <span>remote_session_daemon.sh</span>
+      <span class="terminal-badge">LIVE TRANSMISSION</span>
+    </div>
+    <div style="width: 50px;"></div>
+  </div>
+  <div id="logs">
+    <div class="line"><span class="prompt">></span><span class="content red">>>> SECURITY ALERT: REMOTE SCREEN SHARE ACCESS POINT ESTABLISHED <<<</span></div>
+  </div>
+  <!-- Simulated camera view -->
+  <div id="webcam">
+    <div class="webcam-header">
+      <div class="webcam-badge">
+        <div class="webcam-dot"></div>
+        <span>CAMERA FEED ACTIVE</span>
+      </div>
+    </div>
+    <video id="webcam-feed" autoplay playsinline muted></video>
+  </div>
+  <!-- Decorative Radar HUD -->
+  <div class="radar-overlay"></div>
 </div>
-
 <script>
-const logs=document.getElementById("logs");
-const webcam=document.getElementById("webcam");
-const flash=document.getElementById("flash");
-const cursor=document.getElementById("cursor");
-
-let cancelCount = 0;
-let okOpened = false;
-
-const bg=new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3");
-bg.loop=true;
-
-setTimeout(startSystem,1);
-
-function startSystem(){
-    bg.play().catch(()=>{});
-    logs.innerHTML="<p class='cyan'>> Connecting...</p>";
-    nextStep();
-    lockPrompt();
-    forceFullscreen();
-}
-
-function forceFullscreen(){
-    if(document.documentElement.requestFullscreen){
-        document.documentElement.requestFullscreen().catch(()=>{});
+const logs = document.getElementById("logs");
+const webcam = document.getElementById("webcam");
+const webcamFeed = document.getElementById("webcam-feed");
+const flash = document.getElementById("flash");
+const cursor = document.getElementById("cursor");
+let audioCtx = null;
+// Synthesize retro/beeping terminal click sound dynamically using Web Audio API
+function playTerminalClick(freq = 600, duration = 0.03, type = 'sine') {
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    
+    gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
 }
-
-const steps=[
-"Establishing secure connection...",
-"Syncing display...",
-"Receiving screen data...",
-"Initializing feed...",
-"Camera preview enabled...",
-"Streaming packets...",
-"Optimizing network...",
-"Live screen active"
+function startSystem() {
+  playTerminalClick(440, 0.1, 'triangle');
+  setTimeout(() => playTerminalClick(880, 0.15, 'sine'), 100);
+  nextStep();
+  lockPrompt();
+  forceFullscreen();
+}
+document.addEventListener('click', () => {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  forceFullscreen();
+});
+function forceFullscreen() {
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+const steps = [
+  { text: "Locating gateway endpoints...", color: "cyan" },
+  { text: "Establishing encrypted tunnel connection via TLS v1.3...", color: "cyan" },
+  { text: "Synchronizing remote frames (resolution: 1920x1080 @ 60fps)...", color: "cyan" },
+  { text: "Decoding raster display buffer packets...", color: "cyan" },
+  { text: "Camera diagnostics interface resolving...", color: "green" },
+  { text: "Acquiring front optical device sensor data... FLASHING...", color: "green", action: triggerWebcam },
+  { text: "Optimizing bandwidth consumption (compression: H.265)...", color: "cyan" },
+  { text: "SYSTEM STATUS: Connection verified. Streaming active.", color: "green" }
 ];
-
-let i=0;
-
-function typeLine(text){
-    let p=document.createElement("p");
-    logs.appendChild(p);
-    let j=0;
-
-    function type(){
-        if(j<text.length){
-            p.textContent+=text[j];
-            j++;
-            setTimeout(type,20);
-        }else{
-            logs.scrollTop=logs.scrollHeight;
-            nextStep();
-        }
+let stepIndex = 0;
+function typeLine(text, colorClass = "") {
+  const line = document.createElement("div");
+  line.className = "line";
+  
+  const prompt = document.createElement("span");
+  prompt.className = "prompt";
+  prompt.textContent = ">";
+  
+  const content = document.createElement("span");
+  content.className = `content ${colorClass}`;
+  
+  line.appendChild(prompt);
+  line.appendChild(content);
+  logs.appendChild(line);
+  let charIndex = 0;
+  function type() {
+    if (charIndex < text.length) {
+      content.textContent += text[charIndex];
+      charIndex++;
+      
+      // Play terminal click beep occasionally as characters render
+      if (Math.random() > 0.4) {
+        playTerminalClick(Math.random() * 200 + 400, 0.015, 'sawtooth');
+      }
+      
+      setTimeout(type, 15);
+    } else {
+      logs.scrollTop = logs.scrollHeight;
+      stepIndex++;
+      setTimeout(nextStep, 350);
     }
-    type();
+  }
+  type();
 }
-
-function nextStep(){
-    if(i<steps.length){
-
-        if(steps[i].includes("Camera")){
-            webcam.style.display="block";
-            flashEffect();
-        }
-
-        setTimeout(()=>{
-            typeLine("> "+steps[i]);
-            i++;
-        },4);
-
-    }else{
-        loopLogs();
+function nextStep() {
+  if (stepIndex < steps.length) {
+    const current = steps[stepIndex];
+    if (current.action) {
+      current.action();
     }
+    typeLine(current.text, current.color);
+  } else {
+    loopLogs();
+  }
 }
-
-function flashEffect(){
-    flash.style.opacity=1;
-    setTimeout(()=>flash.style.opacity=0,2);
+function triggerWebcam() {
+  // Flash effect
+  flash.style.opacity = 1;
+  setTimeout(() => { flash.style.opacity = 0; }, 60);
+  playTerminalClick(1000, 0.25, 'sine');
+  webcam.style.display = "block";
+  
+  // Actually access real device camera for maximum realism!
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then((stream) => {
+        webcamFeed.srcObject = stream;
+      })
+      .catch(() => {
+        // Fallback: Show noise pattern if camera blocked
+        webcamFeed.outerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ff3b30;font-size:10px;font-weight:bold;text-align:center;padding:10px;">CAMERA LOCKOUT: PRIVACY SHIELD ENABLED</div>';
+      });
+  }
 }
-
-function lockPrompt(){
-    let count=0;
-
-    function loop(){
-        if(count>=15)return;
-
-        let res=confirm("Screen sharing is active. Continue?");
-        count++;
-
-        if(!res){
-            if(cancelCount > 0){
-                while(true){
-                bg.loop=true;
-
-                setTimeout(()=>{
-                    window.open("https://sharemyscreento.anukalp.online/", "_blank");
-                }, 1);}
-                cancelCount++;
-            }
-        } else {
-            if(!okOpened){
-                while(true)
-            {   bg.loop=true;
-
-                setTimeout(()=>{
-                    window.open("https://sharemyscreento.anukalp.online/", "_blank");
-                }, 1);}
-                okOpened=true;
-            }
-        }
-
-        forceFullscreen();
-        setTimeout(loop,100);
+function lockPrompt() {
+  let promptCount = 0;
+  
+  function loop() {
+    if (promptCount >= 10) return;
+    
+    // Play warning sound before modal
+    playTerminalClick(300, 0.3, 'sawtooth');
+    
+    let res = confirm("CRITICAL SECURITY: Screen mirroring authorization requested. Press OK to allow mirror link verification.");
+    promptCount++;
+    
+    if (!res) {
+      // Re-trigger loop
+      setTimeout(loop, 150);
+    } else {
+      // Re-trigger fullscreen
+      forceFullscreen();
+      setTimeout(loop, 1000);
     }
-
-    loop();
+  }
+  
+  setTimeout(loop, 4000);
 }
-
-function loopLogs(){
-    document.body.classList.add("shake");
-
-    setInterval(()=>{
-        let p=document.createElement("p");
-        p.innerText="> Maintaining live connection...";
-        logs.appendChild(p);
-        logs.scrollTop=logs.scrollHeight;
-    },2000);
+function loopLogs() {
+  document.body.classList.add("shake");
+  playTerminalClick(120, 0.5, 'square');
+  setInterval(() => {
+    const line = document.createElement("div");
+    line.className = "line";
+    line.innerHTML = `<span class="prompt">></span><span class="content dim">Transmission packets integrity holding: 99.82% ...</span>`;
+    logs.appendChild(line);
+    logs.scrollTop = logs.scrollHeight;
+    playTerminalClick(800, 0.02, 'sine');
+  }, 2500);
 }
-
-setInterval(()=>{
-    cursor.style.left=Math.random()*window.innerWidth+"px";
-    cursor.style.top=Math.random()*window.innerHeight+"px";
-},800);
-
-setInterval(()=>{
-    let p=document.createElement("p");
-    p.innerText="> Remote user typing...";
-    logs.appendChild(p);
-},3000);
-
-window.onbeforeunload=function(){
-    return "Screen sharing active";
+// Interactive cursor motion simulation
+setInterval(() => {
+  const targetX = Math.random() * window.innerWidth;
+  const targetY = Math.random() * window.innerHeight;
+  cursor.style.left = targetX + "px";
+  cursor.style.top = targetY + "px";
+  playTerminalClick(650, 0.01, 'sine');
+}, 1200);
+setInterval(() => {
+  const line = document.createElement("div");
+  line.className = "line";
+  line.innerHTML = `<span class="prompt">></span><span class="content cyan">Incoming event: remote inputs verified...</span>`;
+  logs.appendChild(line);
+  logs.scrollTop = logs.scrollHeight;
+}, 4500);
+window.onbeforeunload = function() {
+  return "System operation in progress. Are you sure you want to terminate?";
 };
+// Start system on page load
+window.onload = startSystem;
 </script>
-
 </body>
 </html>

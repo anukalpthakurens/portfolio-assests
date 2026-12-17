@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anukalp Kumar Thakur — Resume</title>
+    <style>
+      :root {
+        --ink: #141414;
+        --subtle: #5b5b5b;
+        --rule: #dcdcdc;
+        --paper: #ffffff;
+        --canvas: #eef1f5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: "Latin Modern Roman", "Computer Modern", Georgia, "Times New Roman", Times,
+          serif;
+        font-size: 10pt;
+        line-height: 1.32;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .page {
+        width: min(820px, calc(100% - 24px));
+        margin: 16px auto 24px;
+        background: var(--paper);
+        padding: 0.48in 0.54in;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+        border-radius: 4px;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 6px;
+      }
+
+      .name {
+        margin: 0;
+        font-size: 18pt;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.15;
+      }
+
+      .role {
+        margin: 2px 0 5px;
+        font-size: 10.5pt;
+        font-weight: 700;
+      }
+
+      .contact-line {
+        font-size: 9.2pt;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+
+      .contact-sep {
+        display: inline-block;
+        width: 12px;
+      }
+
+      .ico {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        vertical-align: -1.5px;
+        margin-right: 3px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      section {
+        margin-top: 7px;
+      }
+
+      h2 {
+        margin: 0 0 4px;
+        padding-bottom: 2px;
+        font-size: 11.2pt;
+        font-weight: 700;
+        color: var(--ink);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .role-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 2px;
+      }
+
+      .role-row strong {
+        font-weight: 700;
+      }
+
+      .role-date {
+        font-style: italic;
+        white-space: nowrap;
+      }
+
+      ul {
+        margin: 3px 0 0;
+        padding-left: 17px;
+      }
+
+      li {
+        margin-bottom: 2.5px;
+      }
+
+      .proj-title {
+        display: block;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+
+      table.kv {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1px;
+      }
+
+      table.kv td {
+        vertical-align: top;
+        padding: 1.5px 0;
+      }
+
+      table.kv td.k {
+        width: 185px;
+        font-weight: 700;
+        padding-right: 10px;
+        white-space: nowrap;
+      }
+
+      .edu-line {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 2px;
+      }
+
+      .edu-sub {
+        display: flex;
+        justify-content: flex-end;
+        font-size: 9pt;
+        color: var(--subtle);
+        margin-top: -1px;
+        margin-bottom: 2px;
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          width: calc(100% - 12px);
+          margin: 8px auto;
+          padding: 18px 16px;
+        }
+        table.kv td.k {
+          width: 135px;
+          white-space: normal;
+        }
+        .role-row,
+        .edu-line {
+          flex-direction: column;
+          gap: 1px;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0.45in 0.5in;
+        }
+        html,
+        body {
+          background: #ffffff !important;
+          font-size: 9.6pt;
+          line-height: 1.28;
+        }
+        .page {
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+          border-radius: 0;
+        }
+        a {
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="page">
+      <header class="header">
+        <h1 class="name">
+          <a href="https://anukalpthakur.netlify.app/" target="_blank" rel="noreferrer"
+            >ANUKALP KUMAR THAKUR</a
+          >
+        </h1>
+        <div class="role">Associate Software Developer | Backend &amp; AI Engineer</div>
+        <div class="contact-line">
+          <a href="tel:+917301913950">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            +91 7301913950
+          </a>
+          <span class="contact-sep"></span>
+          <a href="mailto:thakuranukalp848@outlook.com">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-10 6L2 7" />
+            </svg>
+            thakuranukalp848@outlook.com
+          </a>
+          <span class="contact-sep"></span>
+          <span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Noida, Uttar Pradesh, India
+          </span>
+        </div>
+        <div class="contact-line">
+          <a href="https://www.linkedin.com/in/anukalp/" target="_blank" rel="noreferrer">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            linkedin.com/in/anukalp
+          </a>
+          <span class="contact-sep"></span>
+          <a href="https://github.com/anukalpthakur" target="_blank" rel="noreferrer">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+              />
+            </svg>
+            github.com/anukalpthakur
+          </a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p>
+          Backend-focused Associate Software Developer with experience building REST APIs, ONDC
+          integrations and AI-enabled applications. Hands-on with Node.js, Express.js, PostgreSQL,
+          MongoDB, AI agents, retrieval-augmented generation (RAG), document processing and LLM API
+          integration. Experienced in authentication, rate limiting, production support and
+          evidence-grounded report workflows.
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="role-row">
+          <strong>Associate Software Developer &mdash; ENS Enterprises Ltd, Noida</strong>
+          <span class="role-date">Jun 2025 &ndash; Present</span>
+        </div>
+        <ul>
+          <li>
+            Develop and maintain REST APIs using <strong>Node.js</strong> and
+            <strong>Express.js</strong> for integration-driven backend systems.
+          </li>
+          <li>
+            Implement authentication and authorization, request validation and rate limiting to
+            support secure and reliable API operations.
+          </li>
+          <li>
+            Work on <strong>ONDC protocol integrations</strong>, including integration flows,
+            production issue analysis, debugging and environment-specific fixes.
+          </li>
+          <li>
+            Build AI-enabled document workflows that extract information from PDFs, organize it into
+            structured data and use LLM APIs to generate reports.
+          </li>
+          <li>
+            Apply <strong>AI agents and RAG</strong> to retrieve relevant evidence and ground
+            generated communication in available source material.
+          </li>
+          <li>
+            Create <strong>Metabase</strong> dashboards and support development and delivery
+            workflows using <strong>Jenkins</strong> and <strong>Docker</strong>.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Selected Project</h2>
+        <span class="proj-title">EviValue &mdash; AI Evidence and Communication Workflows</span>
+        <ul>
+          <li>
+            Contribute to workflows that turn project evidence and approved model outputs into
+            structured reports for healthcare stakeholders.
+          </li>
+          <li>
+            Work on agent-based steps for understanding requests, retrieving evidence, drafting
+            content and reviewing outputs.
+          </li>
+          <li>
+            Apply RAG concepts to connect generated content with relevant project evidence and
+            support source-linked communication.
+          </li>
+          <li>
+            Consider evidence gaps, citation support and numerical consistency as part of the report
+            review workflow.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Company Projects</h2>
+        <table class="kv">
+          <tr>
+            <td class="k">ShopClues ONDC</td>
+            <td>REST APIs, ONDC integration support, authentication and rate limiting</td>
+          </tr>
+          <tr>
+            <td class="k">VI ONDC</td>
+            <td>Integration flows, request validation and production debugging</td>
+          </tr>
+          <tr>
+            <td class="k">HT ONDC</td>
+            <td>Feature support and integration troubleshooting</td>
+          </tr>
+          <tr>
+            <td class="k">TCI ONDC</td>
+            <td>Protocol-driven integration tasks and issue resolution</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Academic Projects</h2>
+        <table class="kv">
+          <tr>
+            <td class="k">Face Recognition ERP</td>
+            <td>Python, OpenCV, MySQL &mdash; face login, OTP reset, email alerts and analytics</td>
+          </tr>
+          <tr>
+            <td class="k">Brain Tumor Detection</td>
+            <td>Python, CNN &mdash; MRI classification into tumor and non-tumor categories</td>
+          </tr>
+          <tr>
+            <td class="k">School Management System</td>
+            <td>Python, PyQt5 &mdash; student records, attendance and fee management</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <table class="kv">
+          <tr>
+            <td class="k">Languages</td>
+            <td>JavaScript, Python, Java, SQL, C</td>
+          </tr>
+          <tr>
+            <td class="k">Backend</td>
+            <td>Node.js, Express.js, REST APIs, Authentication, Authorization, Rate Limiting</td>
+          </tr>
+          <tr>
+            <td class="k">AI Engineering</td>
+            <td>
+              AI Agents, RAG, LLM API Integration, Document Processing, Evidence-Grounded Generation
+            </td>
+          </tr>
+          <tr>
+            <td class="k">Databases</td>
+            <td>PostgreSQL, MongoDB, MySQL</td>
+          </tr>
+          <tr>
+            <td class="k">Tools</td>
+            <td>Docker, Jenkins, Kubernetes, Metabase, Git</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="edu-line">
+          <strong>MCA &mdash; Graphic Era Deemed to be University, Dehradun</strong>
+          <span class="role-date">2023 &ndash; 2025</span>
+        </div>
+        <div class="edu-sub">CGPA: 8.29</div>
+        <div class="edu-line">
+          <strong>BCA &mdash; BRABU, Muzaffarpur</strong>
+          <span class="role-date">2019 &ndash; 2023</span>
+        </div>
+        <div class="edu-sub">75.4%</div>
+      </section>
+    </article>
+  </body>
+</html>

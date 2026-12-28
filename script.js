@@ -93,32 +93,36 @@
   };
 
   const PROJECT_DETAILS = {
+    "ecolith-energy": {
+      kicker: "01 / LIVE E-COMMERCE · PRODUCTION",
+      title: "EcoLith Energy (ecolithenergy.com)",
+      summary:
+        "Live B2B and retail e-commerce platform for lithium-ion battery packs, cells, and Smart BMS hardware. Built with Node.js/Express.js, PostgreSQL, Redis caching, Cloudflare R2 storage, and Docker.",
+      highlights: [
+        "Storefront, product catalog, and multi-image PDPs with tiered B2B bulk pricing.",
+        "GST/HSN calculations, quote-to-order workflows, and automated Proforma, Tax Invoice, and E-Way Bill PDFs.",
+        "24-hour Redis caching layer for catalog queries, R2 media proxy, and generated PDF documents.",
+        "Admin panel, Firebase/RBAC authentication, SEO sitemap/JSON-LD, and Dockerized deployment.",
+      ],
+      stack: ["Node.js", "Express.js", "PostgreSQL", "Redis", "Docker", "R2"],
+      link: "https://ecolithenergy.com",
+      linkLabel: "Visit ecolithenergy.com",
+    },
     "evivalue-ai": {
-      kicker: "01 / AI AGENT & RAG PLATFORM · RUNNING BUILD",
+      kicker: "02 / AI AGENT PLATFORM",
       title: "EviValue — AI Evidence and Communication Workflows",
       summary:
-        "AI-powered multi-agent health-economics and communication platform converting project evidence, PDF/DOCX uploads, and approved Budget Impact Model (EviModel) outputs into source-linked stakeholder reports through EviComms.",
+        "Multi-agent AI and RAG platform converting project evidence, PDFs, and approved model outputs into structured, source-linked stakeholder reports.",
       highlights: [
-        "LangGraph multi-agent steps for understanding requests, parsing PICO/study context, retrieving evidence, drafting, and reviewing outputs.",
-        "RAG & Knowledge Engine pipelines linking generated executive briefs, HTA drafts, and slide decks to verified source citations and numerical checks.",
-        "Document ingestion pipeline extracting structured text and tables from PDF, DOCX, XLSX, CSV, and JSON files (PyMuPDF + MCP tooling).",
-        "FastAPI + WebSocket streaming backend paired with PostgreSQL/SQLite persistence, RBAC, and a Next.js 16 interactive workspace.",
+        "Agent workflows for understanding requests, retrieving evidence, drafting, and reviewing outputs.",
+        "RAG pipelines linking generated reports to source citations and numerical consistency checks.",
+        "PDF, DOCX, and spreadsheet extraction paired with FastAPI, PostgreSQL, and Next.js.",
       ],
-      stack: [
-        "AI Agents",
-        "RAG",
-        "LangGraph",
-        "FastAPI",
-        "Next.js 16",
-        "PostgreSQL",
-        "MCP",
-        "WebSockets",
-        "PyMuPDF",
-      ],
+      stack: ["AI Agents", "RAG", "Python", "FastAPI", "Next.js", "PostgreSQL"],
       github: "",
     },
     "face-erp": {
-      kicker: "02 / BIOMETRIC ERP · PYTHON & OPENCV",
+      kicker: "03 / BIOMETRIC ERP · PYTHON & OPENCV",
       title: "Face Recognition ERP",
       summary:
         "A secure, scalable biometric attendance and organization management platform pairing real-time OpenCV facial recognition login with OTP-verified onboarding, automated SMTP alerts, and role-based access control.",
@@ -132,7 +136,7 @@
       github: "https://github.com/anukalpthakur/attendace_management",
     },
     "brain-tumor": {
-      kicker: "03 / MEDICAL IMAGING AI · DEEP LEARNING",
+      kicker: "04 / MEDICAL IMAGING AI · DEEP LEARNING",
       title: "Brain Tumor Detection (CNN)",
       summary:
         "A Convolutional Neural Network (CNN) image classification model trained on MRI brain scans to distinguish tumor and non-tumor cases with structured preprocessing and augmentation.",
@@ -142,11 +146,11 @@
         "Structured training/validation split to evaluate generalization and curb overfitting.",
         "Developed and benchmarked in Python using Jupyter Notebook and NumPy.",
       ],
-      stack: ["Python", "CNN", "Deep Learning", "NumPy", "Jupyter Notebook"],
+      stack: ["Python", "CNN", "Deep Learning", "NumPy", "Jupyter"],
       github: "https://github.com/anukalpthakur/brain_tumor_detection",
     },
     "school-mgmt": {
-      kicker: "04 / DESKTOP ERP · PYTHON & PYQT5",
+      kicker: "05 / DESKTOP ERP · PYTHON & PYQT5",
       title: "School Management System",
       summary:
         "A complete desktop ERP application streamlining student and teacher records, attendance tracking, and fee management on top of a relational SQL database.",
@@ -156,11 +160,11 @@
         "Dedicated workflows for student/teacher profiles, attendance logs, and fee tracking.",
         "Administrative role management protecting sensitive academic and billing operations.",
       ],
-      stack: ["Python", "PyQt5", "MySQL", "SQL", "Desktop GUI"],
+      stack: ["Python", "PyQt5", "MySQL", "SQL"],
       github: "https://github.com/anukalpthakur/school_management_using_python",
     },
     "vehicle-iot": {
-      kicker: "05 / EMBEDDED IOT · C++ & SENSORS",
+      kicker: "06 / EMBEDDED IOT · C++ & SENSORS",
       title: "Vehicle Speed & Traffic Counter",
       summary:
         "An IoT hardware prototype combining ultrasonic sensors and embedded C++ logic to compute real-time vehicle speeds and bi-directional traffic counts for smart traffic monitoring.",
@@ -534,9 +538,14 @@
     if (modalTitle) modalTitle.textContent = data.title;
     if (modalSummary) modalSummary.textContent = data.summary;
     if (modalGithub) {
-      if (data.github) {
+      const targetUrl = data.link || data.github;
+      const labelSpan = modalGithub.querySelector("span");
+      if (targetUrl) {
         modalGithub.hidden = false;
-        modalGithub.setAttribute("href", data.github);
+        modalGithub.setAttribute("href", targetUrl);
+        if (labelSpan) {
+          labelSpan.textContent = data.linkLabel || "Open Repository on GitHub";
+        }
       } else {
         modalGithub.hidden = true;
         modalGithub.removeAttribute("href");
@@ -739,9 +748,21 @@
       run: () => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }),
     },
     {
-      label: "Inspect Project: EviValue — AI Evidence & Communication Workflows",
+      label: "Open Live Site: EcoLith Energy (ecolithenergy.com)",
+      cat: "Live",
+      keywords: "ecolith energy battery ecommerce live site redirect",
+      run: () => window.open("https://ecolithenergy.com", "_blank", "noopener,noreferrer"),
+    },
+    {
+      label: "Inspect Project: EcoLith Energy",
       cat: "Project",
-      keywords: "evivalue ai agent rag langgraph fastapi nextjs mcp",
+      keywords: "ecolith energy node postgres redis docker",
+      run: () => openProjectModal("ecolith-energy"),
+    },
+    {
+      label: "Inspect Project: EviValue — AI Evidence Workflows",
+      cat: "Project",
+      keywords: "evivalue ai agent rag fastapi nextjs",
       run: () => openProjectModal("evivalue-ai"),
     },
     {

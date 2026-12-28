@@ -1305,6 +1305,17 @@ ul {
   color: var(--text);
 }
 
+.project-ext-live {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.project-ext-live:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .project-title {
   margin: 0;
   font-size: 20px;

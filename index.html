@@ -543,53 +543,56 @@
             <div>
               <span class="section-index">02 / SELECTED BUILDS</span>
               <h2 class="section-title">
-                AI Agents &amp; <em class="serif-accent">Applied</em> Engineering
+                Live Products, AI &amp; <em class="serif-accent">Applied</em> Systems
               </h2>
             </div>
             <div class="filter-bar" role="group" aria-label="Filter projects by category">
-              <button class="filter-pill active" type="button" data-filter="all">All (5)</button>
+              <button class="filter-pill active" type="button" data-filter="all">All (6)</button>
+              <button class="filter-pill" type="button" data-filter="fullstack">Full-Stack</button>
               <button class="filter-pill" type="button" data-filter="ai">AI &amp; Agents</button>
-              <button class="filter-pill" type="button" data-filter="systems">ERP &amp; Desktop</button>
               <button class="filter-pill" type="button" data-filter="iot">IoT &amp; C++</button>
             </div>
           </div>
 
           <div class="projects-grid" data-projects-grid>
-            <!-- Flagship Project 1: EviValue AI Platform -->
+            <!-- Project 1: EcoLith Energy (Live Production) -->
             <article
-              class="bento-card project-card project-featured spotlight-card"
+              class="bento-card project-card spotlight-card"
               data-spotlight
-              data-category="ai"
-              data-project-id="evivalue-ai"
+              data-category="fullstack"
+              data-project-id="ecolith-energy"
             >
               <div class="project-top">
-                <span class="project-num">01 / AI AGENT &amp; RAG PLATFORM · RUNNING BUILD</span>
-                <span class="project-badge-live">
+                <span class="project-num">01 / LIVE E-COMMERCE</span>
+                <a
+                  class="project-ext project-ext-live"
+                  href="https://ecolithenergy.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Visit live site ecolithenergy.com"
+                >
                   <span class="pulse-dot" aria-hidden="true"></span>
-                  <span>Multi-Agent Workflows</span>
-                </span>
+                  <span>ecolithenergy.com</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
               </div>
-              <h3 class="project-title">EviValue — AI Evidence and Communication Workflows</h3>
+              <h3 class="project-title">EcoLith Energy</h3>
               <p class="project-desc">
-                AI-powered health-economics and evidence communication platform converting project
-                evidence, uploaded PDFs/documents, and approved Budget Impact Model outputs into
-                source-linked stakeholder reports. Implements LangGraph multi-agent steps for
-                request parsing, RAG evidence retrieval, grounded drafting, citation verification,
-                and numerical consistency checks across FastAPI, WebSockets, MCP, PostgreSQL, and
-                Next.js.
+                Live B2B &amp; retail lithium-ion battery e-commerce platform with bulk pricing
+                tiers, GST/HSN quotations, automated invoice &amp; e-way bill PDFs, Redis caching,
+                and R2 media delivery.
               </p>
               <div class="project-footer">
                 <div class="project-tags">
-                  <span class="tag tag-accent">AI Agents</span>
-                  <span class="tag">RAG</span>
-                  <span class="tag">LangGraph</span>
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">Next.js</span>
+                  <span class="tag tag-accent">Node.js</span>
                   <span class="tag">PostgreSQL</span>
-                  <span class="tag">MCP</span>
+                  <span class="tag">Redis</span>
+                  <span class="tag">Docker</span>
                 </div>
-                <button class="btn-inspect" type="button" data-open-project="evivalue-ai">
-                  <span>Inspect Architecture</span>
+                <button class="btn-inspect" type="button" data-open-project="ecolith-energy">
+                  <span>Details</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
@@ -597,15 +600,50 @@
               </div>
             </article>
 
-            <!-- Project 2: Face Recognition ERP -->
+            <!-- Project 2: EviValue AI Platform -->
             <article
               class="bento-card project-card spotlight-card"
               data-spotlight
-              data-category="ai systems"
+              data-category="ai fullstack"
+              data-project-id="evivalue-ai"
+            >
+              <div class="project-top">
+                <span class="project-num">02 / AI AGENT PLATFORM</span>
+                <span class="project-badge-live">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>AI Agents</span>
+                </span>
+              </div>
+              <h3 class="project-title">EviValue — AI Evidence Workflows</h3>
+              <p class="project-desc">
+                Multi-agent AI and RAG platform turning project evidence, PDFs, and model outputs
+                into source-linked stakeholder reports with citation and numeric consistency checks.
+              </p>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="tag tag-accent">AI Agents</span>
+                  <span class="tag">RAG</span>
+                  <span class="tag">FastAPI</span>
+                  <span class="tag">Next.js</span>
+                </div>
+                <button class="btn-inspect" type="button" data-open-project="evivalue-ai">
+                  <span>Details</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 3: Face Recognition ERP -->
+            <article
+              class="bento-card project-card spotlight-card"
+              data-spotlight
+              data-category="ai fullstack"
               data-project-id="face-erp"
             >
               <div class="project-top">
-                <span class="project-num">02 / BIOMETRIC ERP</span>
+                <span class="project-num">03 / BIOMETRIC ERP</span>
                 <a
                   class="project-ext"
                   href="https://github.com/anukalpthakur/attendace_management"
@@ -621,9 +659,8 @@
               </div>
               <h3 class="project-title">Face Recognition ERP</h3>
               <p class="project-desc">
-                Scalable organizational biometric attendance system with facial recognition login,
-                OTP-based onboarding &amp; password reset, automated SMTP email alerts, RBAC, and
-                real-time analytics.
+                Biometric attendance ERP with facial recognition login, OTP onboarding &amp;
+                password reset, automated email alerts, role-based access, and analytics.
               </p>
               <div class="project-footer">
                 <div class="project-tags">
@@ -633,7 +670,7 @@
                   <span class="tag">PyQt5</span>
                 </div>
                 <button class="btn-inspect" type="button" data-open-project="face-erp">
-                  <span>Architecture</span>
+                  <span>Details</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
@@ -641,7 +678,7 @@
               </div>
             </article>
 
-            <!-- Project 3: Brain Tumor Detection -->
+            <!-- Project 4: Brain Tumor Detection -->
             <article
               class="bento-card project-card spotlight-card"
               data-spotlight
@@ -649,7 +686,7 @@
               data-project-id="brain-tumor"
             >
               <div class="project-top">
-                <span class="project-num">03 / MEDICAL IMAGING AI</span>
+                <span class="project-num">04 / MEDICAL IMAGING AI</span>
                 <a
                   class="project-ext"
                   href="https://github.com/anukalpthakur/brain_tumor_detection"
@@ -665,9 +702,8 @@
               </div>
               <h3 class="project-title">Brain Tumor Detection (CNN)</h3>
               <p class="project-desc">
-                Convolutional Neural Network classifier for MRI brain scans distinguishing tumor and
-                non-tumor cases with structured image preprocessing, data augmentation, and
-                train/validation pipelines.
+                CNN classifier for MRI brain scans distinguishing tumor and non-tumor cases using
+                image preprocessing, data augmentation, and validation splits.
               </p>
               <div class="project-footer">
                 <div class="project-tags">
@@ -677,7 +713,7 @@
                   <span class="tag">NumPy</span>
                 </div>
                 <button class="btn-inspect" type="button" data-open-project="brain-tumor">
-                  <span>Architecture</span>
+                  <span>Details</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
@@ -685,15 +721,15 @@
               </div>
             </article>
 
-            <!-- Project 4: School Management System -->
+            <!-- Project 5: School Management System -->
             <article
               class="bento-card project-card spotlight-card"
               data-spotlight
-              data-category="systems"
+              data-category="fullstack"
               data-project-id="school-mgmt"
             >
               <div class="project-top">
-                <span class="project-num">04 / DESKTOP MANAGEMENT</span>
+                <span class="project-num">05 / DESKTOP ERP</span>
                 <a
                   class="project-ext"
                   href="https://github.com/anukalpthakur/school_management_using_python"
@@ -709,19 +745,18 @@
               </div>
               <h3 class="project-title">School Management System</h3>
               <p class="project-desc">
-                End-to-end Python + PyQt5 GUI application for managing student-teacher records,
-                attendance logs, fee tracking, and relational database persistence with admin role
-                controls.
+                Python &amp; PyQt5 desktop application managing student-teacher records, attendance
+                tracking, fees, and MySQL database operations with admin roles.
               </p>
               <div class="project-footer">
                 <div class="project-tags">
                   <span class="tag">Python</span>
                   <span class="tag">PyQt5</span>
                   <span class="tag">MySQL</span>
-                  <span class="tag">RBAC</span>
+                  <span class="tag">SQL</span>
                 </div>
                 <button class="btn-inspect" type="button" data-open-project="school-mgmt">
-                  <span>Architecture</span>
+                  <span>Details</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
@@ -729,7 +764,7 @@
               </div>
             </article>
 
-            <!-- Project 5: Vehicle Speed Detection -->
+            <!-- Project 6: Vehicle Speed Detection -->
             <article
               class="bento-card project-card spotlight-card"
               data-spotlight
@@ -737,7 +772,7 @@
               data-project-id="vehicle-iot"
             >
               <div class="project-top">
-                <span class="project-num">05 / SMART TRAFFIC IOT</span>
+                <span class="project-num">06 / SMART TRAFFIC IOT</span>
                 <a
                   class="project-ext"
                   href="https://github.com/anukalpthakur/vechile-speed-detection-and-counting-incoming-and-outgoing-vechiles-using-IOT"
@@ -753,19 +788,18 @@
               </div>
               <h3 class="project-title">Vehicle Speed &amp; Traffic Counter</h3>
               <p class="project-desc">
-                Real-time embedded C++ prototype pairing dual ultrasonic sensors to measure vehicle
-                speed and track bi-directional incoming/outgoing counts with live serial telemetry
-                output.
+                Embedded C++ and ultrasonic sensor prototype computing real-time vehicle velocity
+                and bi-directional traffic counts via serial telemetry.
               </p>
               <div class="project-footer">
                 <div class="project-tags">
                   <span class="tag">C++</span>
                   <span class="tag">IoT</span>
-                  <span class="tag">Ultrasonic</span>
+                  <span class="tag">Sensors</span>
                   <span class="tag">Serial</span>
                 </div>
                 <button class="btn-inspect" type="button" data-open-project="vehicle-iot">
-                  <span>Architecture</span>
+                  <span>Details</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
@@ -818,14 +852,14 @@
                   <path d="M6 6.5h.01M6 17.5h.01" />
                 </svg>
               </div>
-              <h3>Backend &amp; Protocols</h3>
-              <p class="cap-sub">Production integrations, API security, and protocol-driven services.</p>
+              <h3>Backend &amp; APIs</h3>
+              <p class="cap-sub">REST services, ONDC integrations, and API security.</p>
               <div class="pill-cloud">
                 <span class="stack-pill">Node.js</span>
                 <span class="stack-pill">Express.js</span>
                 <span class="stack-pill">REST APIs</span>
-                <span class="stack-pill">ONDC Protocol</span>
-                <span class="stack-pill">Auth &amp; Authorization</span>
+                <span class="stack-pill">ONDC</span>
+                <span class="stack-pill">Auth &amp; RBAC</span>
                 <span class="stack-pill">Rate Limiting</span>
               </div>
             </div>
@@ -837,16 +871,15 @@
                   <path d="M9 16v3a3 3 0 0 0 6 0v-3" />
                 </svg>
               </div>
-              <h3>AI Engineering</h3>
-              <p class="cap-sub">Agent workflows, retrieval-augmented generation, and document AI.</p>
+              <h3>AI &amp; Data</h3>
+              <p class="cap-sub">AI agents, retrieval pipelines, and computer vision.</p>
               <div class="pill-cloud">
                 <span class="stack-pill">AI Agents</span>
                 <span class="stack-pill">RAG</span>
-                <span class="stack-pill">LLM API Integration</span>
-                <span class="stack-pill">Document Processing</span>
-                <span class="stack-pill">Evidence-Grounded Generation</span>
-                <span class="stack-pill">LangGraph</span>
-                <span class="stack-pill">CNN / OpenCV</span>
+                <span class="stack-pill">LLM APIs</span>
+                <span class="stack-pill">PDF Extraction</span>
+                <span class="stack-pill">CNN</span>
+                <span class="stack-pill">OpenCV</span>
               </div>
             </div>
 
@@ -856,12 +889,13 @@
                   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
                 </svg>
               </div>
-              <h3>Databases &amp; Tools</h3>
-              <p class="cap-sub">Data persistence, CI/CD delivery, containers, and analytics.</p>
+              <h3>Databases &amp; DevOps</h3>
+              <p class="cap-sub">Databases, caching, containers, and analytics.</p>
               <div class="pill-cloud">
                 <span class="stack-pill">PostgreSQL</span>
                 <span class="stack-pill">MongoDB</span>
                 <span class="stack-pill">MySQL</span>
+                <span class="stack-pill">Redis</span>
                 <span class="stack-pill">Docker</span>
                 <span class="stack-pill">Jenkins</span>
                 <span class="stack-pill">Kubernetes</span>
